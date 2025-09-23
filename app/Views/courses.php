@@ -58,7 +58,7 @@
             <td><?= esc($c['course_name']) ?></td>
             <td><?= esc($c['credits']) ?></td>
             <td>
-                <a href="<?= site_url('/admin/courses/edit/'.$c['course_id']) ?>">Edit</a> || <a href="<?= site_url('/admin/courses/deletecourses' .$c['course_id']); ?>" onclick="return confirm('Bener hapus kah lekku?')">Delete</a></a>
+                <a href="<?= site_url('/admin/courses/edit/'.$c['course_id']) ?>">Edit</a> || <a href="<?= site_url('/admin/courses/deletecourses/' .$c['course_id']); ?>" onclick="return confirm('Betul hapus mata kuliah <?= $c['course_name'] ?> ?')">Delete</a></a>
             </td>
         </tr>
         <?php endforeach; ?>

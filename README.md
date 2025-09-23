@@ -1,4 +1,60 @@
-# CodeIgniter 4 Application Starter
+# 📘 Sistem Akademik Mini (SiAKADMini)
+
+Proyek ini adalah sistem akademik sederhana berbasis **CodeIgniter 4** dengan fitur manajemen user, mahasiswa, dan mata kuliah.  
+Admin dapat menambah, mengedit, dan menghapus data mahasiswa maupun course, sedangkan mahasiswa dapat melihat dan mengambil (enroll) mata kuliah.
+
+---
+
+## 🚀 Fitur Utama
+### Admin
+- Login sebagai admin.
+- CRUD (Create, Read, Update, Delete) mahasiswa.
+- CRUD mata kuliah.
+- Melihat detail mahasiswa dan daftar course.
+
+### Mahasiswa (User)
+- Login sebagai mahasiswa.
+- Melihat daftar course.
+- Enroll course (tidak bisa mengambil course yang sama lebih dari sekali).
+- Melihat daftar course yang sudah diambil.
+
+---
+
+## ⚙️ Teknologi
+- **Backend**: PHP 8+, CodeIgniter 4
+- **Database**: MySQL/MariaDB (bisa dikonversi ke PostgreSQL)
+- **Frontend**: HTML, CSS, JS (DOM untuk validasi form)
+
+---
+
+## 🗂️ Struktur Database
+### Tabel utama:
+1. **users**
+   - user_id (PK)
+   - username
+   - password
+   - role (`admin` / `user`)
+   - full_name
+
+2. **students**
+   - student_id (FK → users.user_id)
+   - entry_year
+
+3. **courses**
+   - course_id (PK)
+   - course_name
+   - credits
+
+4. **takes**
+   - id (PK)
+   - student_id (FK → students.student_id)
+   - course_id (FK → courses.course_id)
+   - enroll_date
+
+---
+
+
+<!-- # CodeIgniter 4 Application Starter
 
 ## What is CodeIgniter?
 
@@ -65,4 +121,4 @@ Additionally, make sure that the following extensions are enabled in your PHP:
 
 - json (enabled by default - don't turn it off)
 - [mysqlnd](http://php.net/manual/en/mysqlnd.install.php) if you plan to use MySQL
-- [libcurl](http://php.net/manual/en/curl.requirements.php) if you plan to use the HTTP\CURLRequest library
+- [libcurl](http://php.net/manual/en/curl.requirements.php) if you plan to use the HTTP\CURLRequest library -->

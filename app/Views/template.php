@@ -7,6 +7,7 @@
         .header { background:#007bff; color:#fff; padding:15px; text-align:center; }
         .menu { background:#f4f4f4; padding:10px; text-align:center; }
         .menu a { margin:0 10px; text-decoration:none; color:#007bff; }
+        .menu a.active { border-bottom: 2px solid blue; font-weight: bold;}
         .content { padding:20px; min-height:300px; }
         .footer { background:#333; color:#fff; text-align:center; padding:10px; }
     </style>
@@ -33,5 +34,15 @@
         <p>&copy; <?= date('Y') ?> My Website</p>
     </div>
 
+    <script>
+    const menuLinks = document.querySelectorAll(".menu a");
+    const currentUrl = window.location.href;
+
+    menuLinks.forEach(link => {
+        if (link.href === currentUrl) {
+            link.classList.add("active");
+        }
+    });
+    </script>
 </body>
 </html>

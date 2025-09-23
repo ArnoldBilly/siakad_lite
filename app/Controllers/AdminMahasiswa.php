@@ -12,9 +12,7 @@ class AdminMahasiswa extends BaseController
         $model = new UserModels();
         $data = [
             'title'   => 'Data Mahasiswa',
-            'content' => view('adminmahasiswa', [
-                'users' => $model->getUserAndStudentData()
-            ])
+            'content' => view('adminmahasiswa', ['users' => $model->getUserAndStudentData()])
         ];
 
         return view('template', $data);
@@ -43,7 +41,7 @@ class AdminMahasiswa extends BaseController
         $userData = [
             'username'  => $username,
             'password'  => password_hash($password, PASSWORD_DEFAULT),
-            'role'      => 'student',
+            'role'      => 'user',
             'full_name' => $fullName
         ];
         

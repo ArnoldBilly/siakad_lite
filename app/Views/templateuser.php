@@ -36,6 +36,11 @@
             transition: color 0.3s;
         }
 
+        nav a.active {
+            border-bottom: 2px solid blue; 
+            font-weight: bold;
+        }
+
         nav a:hover {
             color: #2e4a86;
         }
@@ -104,5 +109,17 @@
     <div class="content">
         <?= $content ?>
     </div>
+
+    <script>
+    const menuLinks = document.querySelectorAll("nav a"); 
+    const currentUrl = window.location.href;
+
+    menuLinks.forEach(link => {
+        if (link.href === currentUrl) {
+            link.classList.add("active");
+        }
+    });
+    </script>
+
 </body>
 </html>

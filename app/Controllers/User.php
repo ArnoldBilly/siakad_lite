@@ -27,27 +27,35 @@ class User extends BaseController {
         return view('templateuser', $data);
     }
 
-    public function enroll($course_id)
+    public function enroll()
     {
         $session = session();
         $takesModel = new TakesModels();
+        $studentId = $session->get('user_id');
 
-        $userId = $session->get('user_id');
+        $selectedCourses = $this->request->getPost('courses');
 
-        $studentModel = new StudentsModels();
-        $student = $studentModel->where('student_id', $userId)->first();
-
-        if ($student) {
-            $takesModel->insert([
-                'student_id' => $student['student_id'],
-                'course_id'  => $course_id,
-                'enroll_date'=> date('Y-m-d')
-            ]);
-
-            return redirect()->to(site_url('user/mycourses'))->with('success', 'Course berhasil diambil!');
-        } else {
-            return redirect()->back()->with('error', 'Student tidak ditemukan!');
+        if (!$selectedCourses) {
+            return redirect()->back()->with('error', 'Pilih minimal satu course!');
         }
+
+        foreach ($selectedCourses as $course_id) {
+            $exists = $takesModel   ->where('student_id', $studentId)
+                                    ->where('course_id', $course_id)
+                                    ->first();
+
+            if (!$exists) {
+                $takesModel->insert([
+                    'student_id' => $studentId,
+                    'course_id'  => $course_id,
+                    'enroll_date'=> date('Y-m-d')
+                ]);
+            } else {
+                return redirect()->back()->with('error', 'Course sudah pernah diambil!');
+            }
+        }
+
+        return redirect()->to(site_url('user/mycourses'))->with('success', 'Course berhasil diambil!');
     }
 
     public function myCourses()

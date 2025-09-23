@@ -44,7 +44,7 @@
             <p><b>NIM:</b> <?= esc($mhs['student_id']) ?></p>
             <p><b>Username:</b> <?= esc($mhs['username']) ?></p>
             <p><b>Nama Lengkap:</b> <?= esc($mhs['full_name']) ?></p>
-            <p><b>Tanggal Masuk:</b> <?= esc($mhs['entry_year']) ?></p>
+            <p><b>Tahun Masuk:</b> <?= esc($mhs['entry_year']) ?></p>
         <?php else: ?>
             <p>Data tidak ditemukan.</p>
         <?php endif; ?>

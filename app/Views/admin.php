@@ -19,7 +19,7 @@
             display: inline-block;
         }
 
-        .menu {
+        .menuadmin {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
             gap: 20px;
@@ -73,7 +73,7 @@
     </style>
     <div class="container">
         <h3>Ada yang bisa dibantu?</h3>
-        <div class="menu">
+        <div class="menuadmin">
             <div class="card">
                 <h4>Courses</h4>
                 <p>Kelola data mata kuliah</p>

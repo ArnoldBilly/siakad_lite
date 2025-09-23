@@ -57,7 +57,7 @@
                 <?php if($usr['role'] === 'user'): ?>
                 <tr>
                     <td><?= esc($usr['username'])?></td>
-                    <td><a href=" <?= site_url('/admin/students/details/' .$usr['user_id']) ?>">Details</a> || <a href="<?= site_url('/admin/students/edit/' .$usr['user_id']) ?>">Edit</a> || <a href="<?= site_url('/admin/students/delete/' .$usr['user_id']); ?>" onclick="return confirm('Bener hapus kah lekku?')">Delete</a></td>
+                    <td><a href=" <?= site_url('/admin/students/details/' .$usr['user_id']) ?>">Details</a> || <a href="<?= site_url('/admin/students/edit/' .$usr['user_id']) ?>">Edit</a> || <a href="<?= site_url('/admin/students/delete/' .$usr['user_id']); ?>" onclick="return confirm('Betul hapus akun username <?= $usr['username'] ?> ?')">Delete</a></td>
                 </tr>
                 <?php endif; ?>
             <?php endforeach; ?>

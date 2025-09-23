@@ -7,8 +7,11 @@
 </head>
 <body>
     <style>
-                h2 {
+        h2 {
             text-align: center;
+        }
+        .error-border {
+        border: 2px solid red;
         }
         form {
             background: #fff;
@@ -43,20 +46,64 @@
         }
     </style>
     <h2>Tambah Mahasiswa</h2>
-    <form action="<?= site_url('/admin/students/store') ?>" method="post">
+    <form id="formTambahMhs" action="<?= site_url('/admin/students/store') ?>" method="post">
         <label>Username Akun</label><br>
-        <input type="text" name="username" required><br><br>
+        <input type="text" name="username" id="username">
+        <span id="usernameError" style="color:red"></span><br><br>
 
         <label>Password</label><br>
-        <input type="password" name="password" required><br><br>
+        <input type="password" name="password" id="password">
+        <span id="passwordError" style="color:red"></span><br><br>
 
         <label>Nama Lengkap</label><br>
-        <input type="text" name="full_name" required><br><br>
+        <input type="text" name="full_name" id="full_name">
+        <span id="fullnameError" style="color:red"></span><br><br>
 
         <label>Tahun Masuk</label><br>
-        <input type="date" name="entry_year" required><br><br>
+        <input type="date" name="entry_year" id="entry_year">
+        <span id="entryyearError" style="color:red"></span><br><br>
         
         <button type="submit">Simpan</button>
     </form>
+
+    <script>
+    document.getElementById("formTambahMhs").addEventListener("submit", function(e) {
+        let valid = true;
+
+        let username = document.getElementById("username").value.trim();
+        let password = document.getElementById("password").value.trim();
+        let fullName = document.getElementById("full_name").value.trim();
+        let entryYear = document.getElementById("entry_year").value.trim();
+
+        document.getElementById("usernameError").innerText = "";
+        document.getElementById("passwordError").innerText = "";
+        document.getElementById("fullnameError").innerText = "";
+        document.getElementById("entryyearError").innerText = "";
+
+        if(username === "") {
+            document.getElementById("usernameError").innerText = "Username tidak boleh kosong!";
+            input.classList.add("error-border");
+            valid = false;
+        }
+        if(password === "") {
+            document.getElementById("passwordError").innerText = "Password tidak boleh kosong!";
+            input.classList.add("error-border");
+            valid = false;
+        }
+        if(fullName === "") {
+            document.getElementById("fullnameError").innerText = "Nama Lengkap wajib diisi!";
+            input.classList.add("error-border");
+            valid = false;
+        }
+        if(entryYear === "") {
+            document.getElementById("entryyearError").innerText = "Tahun Masuk wajib dipilih!";
+            input.classList.add("error-border");
+            valid = false;
+        }
+
+        if(!valid) e.preventDefault();
+    });
+    </script>
+
 </body>
 </html>

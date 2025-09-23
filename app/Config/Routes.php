@@ -29,6 +29,6 @@ $routes->group('admin', ['filter' => 'auth:admin'], function($routes){
 $routes->group('user', ['filter' => 'auth:user'], function($routes){
     $routes->get('/', 'User::index');
     $routes->get('courses', 'User::courses');
-    $routes->get('enroll/(:num)', 'User::enroll/$1');
+    $routes->post('enrollMultiple', 'User::enroll');
     $routes->get('mycourses', 'User::myCourses');
 });

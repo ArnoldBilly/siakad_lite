@@ -43,18 +43,50 @@
         }
     </style>
     <h2>Edit Mahasiswa</h2>
-    <form action="<?= site_url('/admin/students/update/' .$mhs['user_id']) ?>" method="post">
-        
+    <form id="formEditMhs" action="<?= site_url('/admin/students/update/'.$mhs['user_id']) ?>" method="post">
         <label>Username Akun</label><br>
-        <input type="text" name="username" value="<?= esc($mhs['username']) ?>" required><br><br>
+        <input type="text" name="username" id="edit_username" value="<?= esc($mhs['username']) ?>">
+        <span id="editUsernameError" style="color:red"></span><br><br>
 
         <label>Nama Lengkap</label><br>
-        <input type="text" name="full_name" value="<?= esc($mhs['full_name']) ?>" required><br><br>
+        <input type="text" name="full_name" id="edit_fullname" value="<?= esc($mhs['full_name']) ?>">
+        <span id="editFullnameError" style="color:red"></span><br><br>
 
         <label>Tahun Masuk</label><br>
-        <input type="date" name="entry_year" value="<?= esc($mhs['entry_year']) ?>" required><br><br>
+        <input type="date" name="entry_year" id="edit_entryyear" value="<?= esc($mhs['entry_year']) ?>">
+        <span id="editEntryyearError" style="color:red"></span><br><br>
         
         <button type="submit">Update</button>
     </form>
+
+    <script>
+    document.getElementById("formEditMhs").addEventListener("submit", function(e) {
+        let valid = true;
+
+        let username = document.getElementById("edit_username").value.trim();
+        let fullname = document.getElementById("edit_fullname").value.trim();
+        let entryyear = document.getElementById("edit_entryyear").value.trim();
+
+        document.getElementById("editUsernameError").innerText = "";
+        document.getElementById("editFullnameError").innerText = "";
+        document.getElementById("editEntryyearError").innerText = "";
+
+        if(username === "") {
+            document.getElementById("editUsernameError").innerText = "Username tidak boleh kosong!";
+            valid = false;
+        }
+        if(fullname === "") {
+            document.getElementById("editFullnameError").innerText = "Nama Lengkap wajib diisi!";
+            valid = false;
+        }
+        if(entryyear === "") {
+            document.getElementById("editEntryyearError").innerText = "Tahun Masuk wajib dipilih!";
+            valid = false;
+        }
+
+        if(!valid) e.preventDefault();
+    });
+    </script>
+
 </body>
 </html>
